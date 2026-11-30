@@ -16,6 +16,8 @@ function(target_add_shaders OUT_SHADERS)
             VS_SHADER_TYPE ${SHADER_TYPE}
             VS_SHADER_MODEL 5.1
             VS_SHADER_ENTRYPOINT main
+            VS_SHADER_DISABLE_OPTIMIZATIONS $<CONFIG:Debug>
+            VS_SHADER_ENABLE_DEBUG $<CONFIG:Debug>
         )
     endforeach()
 

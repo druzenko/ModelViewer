@@ -283,7 +283,7 @@ namespace Graphics
             debugInterface->EnableDebugLayer();
 
             Microsoft::WRL::ComPtr<ID3D12Debug1> debugInterface1;
-            if (SUCCEEDED((debugInterface->QueryInterface(IID_PPV_ARGS(&debugInterface1)))))
+            if (SUCCEEDED(debugInterface.As(&debugInterface1)))
             {
                 debugInterface1->SetEnableGPUBasedValidation(true);
             }
